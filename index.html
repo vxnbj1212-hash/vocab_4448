@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراجعة كلمات ملف العمادة — النسخة الموسّعة</title>
+  <style>
+    :root {
+      --bg-1: #0b1120;
+      --bg-2: #111827;
+      --panel: rgba(30, 41, 59, 0.76);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #22c55e;
+      --review: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.2);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.16), transparent 42%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 16px;
+      background: linear-gradient(90deg, #e0f2fe, #38bdf8, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-left: 6px;
+    }
+
+    .nav-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    button {
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.78);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.18s ease;
+    }
+
+    button:hover { border-color: rgba(56, 189, 248, 0.55); transform: translateY(-1px); }
+    button:active { transform: translateY(0) scale(0.98); }
+    button.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #061524; border-color: transparent; font-weight: 800; }
+    button.ok { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.55); color: #86efac; }
+    button.warn { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.55); color: #fde68a; }
+    button.danger { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+
+    main { flex: 1; max-width: 760px; width: 100%; margin: 0 auto; padding: 24px 16px 36px; display: flex; flex-direction: column; gap: 18px; }
+    .panel { background: var(--panel); backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 22px; padding: 26px 22px; box-shadow: var(--shadow); }
+    .hero-badge { display: inline-flex; font-size: 12px; font-weight: 700; color: #bae6fd; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+    h1 { margin: 0 0 10px; font-size: 27px; line-height: 1.3; }
+
+    .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 20px; }
+    .stat-box { background: rgba(15, 23, 42, 0.68); border: 1px solid var(--border); border-radius: 14px; padding: 12px 10px; text-align: center; }
+    .stat-num { font-size: 22px; font-weight: 800; }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .stats { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+    .progress-bar-wrap { width: 100%; height: 7px; background: rgba(148, 163, 184, 0.15); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--ok)); border-radius: 999px; transition: width 0.25s ease; }
+
+    .stage { position: relative; touch-action: pan-y; user-select: none; }
+    .flashcard { background: linear-gradient(155deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.99)); border: 1px solid rgba(148, 163, 184, 0.25); border-radius: 22px; min-height: 300px; padding: 30px 22px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px; box-shadow: var(--shadow); cursor: pointer; }
+    .flashcard.swipe-right { border-color: var(--ok); box-shadow: 0 18px 40px rgba(34, 197, 94, 0.28); }
+    .flashcard.swipe-left { border-color: var(--review); box-shadow: 0 18px 40px rgba(245, 158, 11, 0.28); }
+
+    .word { font-size: 34px; font-weight: 800; color: #ffffff; direction: ltr; }
+    .pos-badge { font-size: 12px; font-weight: 700; color: #7dd3fc; background: rgba(56, 189, 248, 0.12); padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.25); }
+    .tap-note { font-size: 12px; color: var(--muted); }
+
+    .meaning-box { display: none; width: 100%; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; }
+    .meaning { font-size: 20px; font-weight: 700; color: #f8fafc; line-height: 1.5; }
+    .example-en { margin-top: 10px; font-size: 14px; font-style: italic; color: #bae6fd; direction: ltr; line-height: 1.5; }
+    .example-ar { margin-top: 4px; font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+    .flashcard.revealed .meaning-box { display: block; }
+    .flashcard.revealed .tap-note { display: none; }
+
+    .swipe-hint { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 10px; padding: 0 4px; }
+    .actions-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .actions-two button { padding: 14px; font-size: 16px; font-weight: 800; border-radius: 14px; }
+
+    .review-list { display: grid; gap: 10px; }
+    .review-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: rgba(15, 23, 42, 0.72); border: 1px solid var(--border); border-radius: 14px; padding: 13px 15px; }
+
+    .quiz-options { display: grid; gap: 10px; margin-top: 16px; }
+    .quiz-opt { text-align: right; padding: 13px 16px; font-size: 15px; line-height: 1.5; border-radius: 14px; background: rgba(15, 23, 42, 0.78); }
+    .quiz-opt.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--ok); color: #bbf7d0; }
+    .quiz-opt.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: #fecaca; }
+    .hidden { display: none; }
+
+    footer { text-align: center; padding: 18px 16px 24px; border-top: 1px solid var(--border); background: rgba(15, 23, 42, 0.55); display: flex; flex-direction: column; gap: 6px; }
+    .motivation { font-size: 14px; font-weight: 700; color: #bae6fd; }
+    .footer-sub { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-group">
+      <span class="brand">Vocab 448</span>
+      <button id="homeBtn" class="primary">الصفحة الرئيسية</button>
+      <button id="reviewTabBtn">كلمات المراجعة (<span id="reviewCount">0</span>)</button>
+      <button id="quizTabBtn">كويز 25 كلمة</button>
+    </div>
+    <div class="nav-group" id="modeControls">
+      <button id="orderBtn">ترتيب الملف</button>
+      <button id="shuffleBtn">عشوائي</button>
+      <button id="resetBtn" class="danger">إعادة ضبط</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="homeScreen" class="panel">
+      <div class="hero-badge">مراجعة ذكية وسريعة • ملف العمادة</div>
+      <h1>مراجعة كلمات ملف العمادة</h1>
+      <p style="color:var(--muted); line-height:1.75; margin:0;">
+        بطاقات تفاعلية مع <strong>نوع الكلمة</strong> و<strong>المعنى</strong> و<strong>مثال إنجليزي وترجمته</strong> عند قلب البطاقة، بالإضافة إلى كويز 25 سؤالاً عشوائياً بدون تكرار وخيار إعادة ضبط كامل للتقدم.
+      </p>
+
+      <div class="mini-stats">
+        <div class="stat-box">
+          <div class="stat-num" id="totalCount">150</div>
+          <div class="stat-label">إجمالي الكلمات</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:#86efac;" id="masteredCount">0</div>
+          <div class="stat-label">متقن</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:#fde68a;" id="reviewStatCount">0</div>
+          <div class="stat-label">يحتاج مراجعة</div>
+        </div>
+      </div>
+
+      <div class="actions-two">
+        <button id="startOrdered" class="primary">البدء بترتيب الملف</button>
+        <button id="startRandom">البدء عشوائياً</button>
+      </div>
+      <div style="margin-top:12px;">
+        <button id="startQuizBtn" style="width:100%; padding:14px; font-size:15px; font-weight:800; border-radius:14px;" class="ok">
+          بدء كويز 25 كلمة (عشوائي بدون تكرار)
+        </button>
+      </div>
+    </section>
+
+    <section id="studyScreen" class="hidden">
+      <div class="stats">
+        <span id="progressText">بطاقة 1 من 1</span>
+        <span id="statusText">غير مصنّف</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="studyProgressBar"></div>
+      </div>
+      <div class="stage">
+        <div id="card" class="flashcard" title="اضغط لإظهار المعنى والمثال">
+          <div id="wordText" class="word"></div>
+          <div id="posText" class="pos-badge"></div>
+          <div class="tap-note">اضغط على البطاقة لإظهار المعنى والمثال مع الترجمة</div>
+          <div class="meaning-box">
+            <div id="meaningText" class="meaning"></div>
+            <div id="exampleEnText" class="example-en"></div>
+            <div id="exampleArText" class="example-ar"></div>
+          </div>
+        </div>
+        <div class="swipe-hint">
+          <span>← يسار: غلط / يحتاج مراجعة</span>
+          <span>يمين: صح / متقن →</span>
+        </div>
+      </div>
+      <div class="actions-two">
+        <button id="masteredBtn" class="ok">متقن</button>
+        <button id="needsReviewBtn" class="warn">يحتاج مراجعة</button>
+      </div>
+    </section>
+
+    <section id="reviewScreen" class="panel hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:10px; flex-wrap:wrap;">
+        <h2 style="margin:0;">كلمات المراجعة</h2>
+        <button id="practiceReviewBtn" class="primary">مذاكرة هذه الكلمات</button>
+      </div>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+
+    <section id="quizScreen" class="panel hidden">
+      <div class="stats">
+        <span id="quizProgress">سؤال 1 من 25</span>
+        <span id="quizScore">النتيجة: 0</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="quizProgressBar"></div>
+      </div>
+      <div id="quizBody">
+        <div style="text-align:center; padding:10px 0 4px;">
+          <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">اختر المعنى الصحيح للكلمة:</div>
+          <div id="quizWord" class="word"></div>
+          <div style="margin-top:10px;">
+            <span id="quizPos" class="pos-badge"></span>
+          </div>
+        </div>
+        <div id="quizOptions" class="quiz-options"></div>
+        <div style="margin-top:16px; display:flex; justify-content:space-between; gap:10px;">
+          <button id="quizRestartBtn">كويز جديد (عشوائي)</button>
+          <button id="quizNextBtn" class="primary hidden">السؤال التالي</button>
+        </div>
+      </div>
+      <div id="quizResult" class="hidden" style="text-align:center; padding:22px 0;">
+        <h2 id="quizResultTitle" style="margin-top:0;"></h2>
+        <p id="quizResultSub" style="color:var(--muted); line-height:1.7;"></p>
+        <div class="actions-two">
+          <button id="quizAgainBtn" class="primary">إعادة الكويز بترتيب عشوائي جديد</button>
+          <button id="quizBackHomeBtn">العودة للرئيسية</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="motivation">كل كلمة تحفظها اليوم تقرّبك خطوة من الفل مارك — بالتوفيق!</div>
+    <div class="footer-sub">مراجعة كلمات ملف العمادة — مشاركة مجانية للفائدة فقط</div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "dean_vocab_tags_v2";
+    const WORDS = [
+    {
+        "word": "access",
+        "pos": "فعل",
+        "meaning": "يصل إلى / يستخدم",
+        "example": "You can access the internet at the library.",
+        "example_ar": "يمكنك استخدام الإنترنت في المكتبة."
+    },
+    {
+        "word": "admit",
+        "pos": "فعل",
+        "meaning": "يعترف",
+        "example": "The student admitted his mistake in the exam.",
+        "example_ar": "اعترف الطالب بخطئه في الامتحان."
+    },
+    {
+        "word": "advantage",
+        "pos": "اسم",
+        "meaning": "ميزة",
+        "example": "This program has a big advantage over the others.",
+        "example_ar": "هذا البرنامج له ميزة كبيرة مقارنة بالبقية."
+    },
+    {
+        "word": "advertise",
+        "pos": "فعل",
+        "meaning": "يعلن / يروج",
+        "example": "They started to advertise the new product on TV.",
+        "example_ar": "بدأوا في الإعلان عن المنتج الجديد في التلفزيون."
+    },
+    {
+        "word": "advertising",
+        "pos": "اسم",
+        "meaning": "إعلانات",
+        "example": "Online advertising is more effective now than TV advertising.",
+        "example_ar": "الإعلانات على الإنترنت أكثر فعالية الآن من إعلانات التلفزيون."
+    },
+    {
+        "word": "advice",
+        "pos": "اسم",
+        "meaning": "نصيحة",
+        "example": "My mother gave me valuable advice about studying.",
+        "example_ar": "أعطتني أمي نصيحة قيمة بشأن الدراسة."
+    },
+    {
+        "word": "affect",
+        "pos": "فعل",
+        "meaning": "يؤثر",
+        "example": "The recent decision affected everyone in the company.",
+        "example_ar": "القرار الأخير أثر على الجميع في الشركة."
+    },
+    {
+        "word": "affordable",
+        "pos": "صفة",
+        "meaning": "بسعر معقول / في المتناول",
+        "example": "This product is affordable for everyone and serves most people.",
+        "example_ar": "سعر هذا المنتج في متناول الجميع ويناسب معظم الناس."
+    },
+    {
+        "word": "ancestor",
+        "pos": "اسم",
+        "meaning": "سلف",
+        "example": "We gathered with family members to learn about our ancestors.",
+        "example_ar": "اجتمعنا مع أفراد العائلة للتعرف على أسلافنا."
+    },
+    {
+        "word": "appearance",
+        "pos": "اسم",
+        "meaning": "مظهر",
+        "example": "Twins often have the same appearance.",
+        "example_ar": "التوائم غالباً لهم نفس المظهر."
+    },
+    {
+        "word": "appropriately",
+        "pos": "ظرف",
+        "meaning": "بشكل مناسب",
+        "example": "You should behave appropriately in this situation.",
+        "example_ar": "يجب أن تتصرف بشكل مناسب في هذا الموقف."
+    },
+    {
+        "word": "artificial",
+        "pos": "صفة",
+        "meaning": "صناعي",
+        "example": "This artificial intelligence will help in business development.",
+        "example_ar": "هذا الذكاء الاصطناعي سيساعد في تطوير الأعمال."
+    },
+    {
+        "word": "assist",
+        "pos": "فعل",
+        "meaning": "يساعد",
+        "example": "This program can assist in speeding up the work.",
+        "example_ar": "يمكن لهذا البرنامج أن يساعد في تسريع العمل."
+    },
+    {
+        "word": "attentive",
+        "pos": "صفة",
+        "meaning": "منتبه",
+        "example": "He is very attentive when it comes to details.",
+        "example_ar": "هو شخص منتبه جداً عندما يتعلق الأمر بالتفاصيل."
+    },
+    {
+        "word": "automatically",
+        "pos": "ظرف",
+        "meaning": "تلقائياً",
+        "example": "The system works automatically after the setup is complete.",
+        "example_ar": "النظام يعمل تلقائياً بعد إتمام الإعدادات."
+    },
+    {
+        "word": "avoid",
+        "pos": "فعل",
+        "meaning": "يتجنب",
+        "example": "You should avoid driving in bad weather.",
+        "example_ar": "يجب عليك تجنب القيادة في الطقس السيئ."
+    },
+    {
+        "word": "awkward",
+        "pos": "صفة",
+        "meaning": "محرج",
+        "example": "The situation was very awkward at the party.",
+        "example_ar": "كان الموقف محرجاً للغاية في الحفل."
+    },
+    {
+        "word": "ban",
+        "pos": "فعل",
+        "meaning": "يحظر / يمنع",
+        "example": "This site was banned due to inappropriate content.",
+        "example_ar": "تم حظر هذا الموقع بسبب محتواه غير اللائق."
+    },
+    {
+        "word": "beautiful",
+        "pos": "صفة",
+        "meaning": "جميل",
+        "example": "The city was very beautiful during the spring season.",
+        "example_ar": "المدينة كانت جميلة جداً خلال فصل الربيع."
+    },
+    {
+        "word": "behavior",
+        "pos": "اسم",
+        "meaning": "سلوك",
+        "example": "Children must learn good behavior from a young age.",
+        "example_ar": "يجب على الأطفال تعلم السلوك الجيد منذ الصغر."
+    },
+    {
+        "word": "benefit",
+        "pos": "اسم / فعل",
+        "meaning": "فائدة",
+        "example": "The benefit of this initiative is huge.",
+        "example_ar": "الفائدة من هذه المبادرة كبيرة."
+    },
+    {
+        "word": "blend in",
+        "pos": "عبارة فعلية",
+        "meaning": "يتماهى / يتناسق مع ما حوله",
+        "example": "The animal's brown fur helps it blend in with the ground.",
+        "example_ar": "يساعد فرو الحيوان البني على أن يتماهى مع لون الأرض."
+    },
+    {
+        "word": "brain",
+        "pos": "اسم",
+        "meaning": "دماغ",
+        "example": "The human brain is a very complex organ.",
+        "example_ar": "الدماغ البشري هو عضو معقد جداً."
+    },
+    {
+        "word": "brake",
+        "pos": "اسم",
+        "meaning": "مكابح",
+        "example": "Stop the car using the brakes safely.",
+        "example_ar": "أوقف السيارة باستخدام المكابح بشكل آمن."
+    },
+    {
+        "word": "brilliant",
+        "pos": "صفة",
+        "meaning": "ساطع / لامع",
+        "example": "She wore a brilliant blue dress.",
+        "example_ar": "لبست فستاناً أزرق زاهياً."
+    },
+    {
+        "word": "buck the trend",
+        "pos": "عبارة فعلية",
+        "meaning": "يتحدى الاتجاه",
+        "example": "The company decided to buck the trend in the market.",
+        "example_ar": "قررت الشركة أن تتحدى الاتجاه السائد في السوق."
+    },
+    {
+        "word": "challenge",
+        "pos": "اسم",
+        "meaning": "تحدي",
+        "example": "The competition in the championship was a real challenge.",
+        "example_ar": "كانت المنافسة في البطولة تحدياً حقيقياً."
+    },
+    {
+        "word": "character",
+        "pos": "اسم",
+        "meaning": "شخصية",
+        "example": "His strong character made him stand out among others.",
+        "example_ar": "شخصيته القوية جعلته يبرز بين الآخرين."
+    },
+    {
+        "word": "chat",
+        "pos": "فعل",
+        "meaning": "يدردش",
+        "example": "We like to chat with our friends during the holidays.",
+        "example_ar": "نحب أن نتحدث مع أصدقائنا في العطلات."
+    },
+    {
+        "word": "clear",
+        "pos": "صفة",
+        "meaning": "واضح",
+        "example": "The explanation was very clear and easy to understand.",
+        "example_ar": "الشرح كان واضحاً جداً وسهل الفهم."
+    },
+    {
+        "word": "clue",
+        "pos": "اسم",
+        "meaning": "دليل / تلميح",
+        "example": "I couldn't find any clue in the investigation.",
+        "example_ar": "لم أتمكن من العثور على أي تلميح في التحقيق."
+    },
+    {
+        "word": "coincidence",
+        "pos": "اسم",
+        "meaning": "مصادفة",
+        "example": "The coincidence was very strange at that moment.",
+        "example_ar": "كانت المصادفة غريبة للغاية في تلك اللحظة."
+    },
+    {
+        "word": "comfort zone",
+        "pos": "عبارة اسمية",
+        "meaning": "منطقة الراحة",
+        "example": "Try to step out of your comfort zone to achieve success.",
+        "example_ar": "حاول الخروج من منطقة الراحة الخاصة بك لتحقيق النجاح."
+    },
+    {
+        "word": "common",
+        "pos": "صفة",
+        "meaning": "شائع",
+        "example": "This mistake is common in many reports.",
+        "example_ar": "هذا الخطأ شائع في العديد من التقارير."
+    },
+    {
+        "word": "concept",
+        "pos": "اسم",
+        "meaning": "مفهوم",
+        "example": "This concept is fundamental in language learning.",
+        "example_ar": "هذا المفهوم يعتبر أساسياً في تعلم اللغة."
+    },
+    {
+        "word": "connect",
+        "pos": "فعل",
+        "meaning": "يتصل",
+        "example": "We should connect with friends regularly.",
+        "example_ar": "يجب علينا أن نتصل بالأصدقاء بشكل منتظم."
+    },
+    {
+        "word": "consider",
+        "pos": "فعل",
+        "meaning": "يفكر في / يأخذ في الاعتبار",
+        "example": "You need to consider the economic circumstances.",
+        "example_ar": "عليك أن تأخذ في اعتبارك الظروف الاقتصادية."
+    },
+    {
+        "word": "contribute",
+        "pos": "فعل",
+        "meaning": "يساهم",
+        "example": "Everyone can contribute to improving the community.",
+        "example_ar": "يمكن لكل شخص أن يساهم في تحسين المجتمع."
+    },
+    {
+        "word": "corporation",
+        "pos": "اسم",
+        "meaning": "شركة كبرى",
+        "example": "The corporation was founded in 1990 and became a leader in its field.",
+        "example_ar": "تأسست الشركة في عام 1990 وأصبحت رائدة في مجالها."
+    },
+    {
+        "word": "courage",
+        "pos": "اسم",
+        "meaning": "شجاعة",
+        "example": "He showed great courage when facing the tough situation.",
+        "example_ar": "أظهر شجاعة كبيرة عندما واجه الموقف الصعب."
+    },
+    {
+        "word": "courteous",
+        "pos": "صفة",
+        "meaning": "مهذب",
+        "example": "He was very courteous with all the guests at the party.",
+        "example_ar": "كان مهذباً جداً مع جميع الضيوف في الحفل."
+    },
+    {
+        "word": "courtesy",
+        "pos": "اسم",
+        "meaning": "لباقة / أدب في التعامل",
+        "example": "Courtesy is important in social life.",
+        "example_ar": "اللباقة مهمة في الحياة الاجتماعية."
+    },
+    {
+        "word": "cousin",
+        "pos": "اسم",
+        "meaning": "ابن العم / ابن الخال",
+        "example": "My older sister was playing with our cousin in the garden.",
+        "example_ar": "أختي الأكبر كانت تلعب مع ابن عمنا في الحديقة."
+    },
+    {
+        "word": "culture",
+        "pos": "اسم",
+        "meaning": "ثقافة",
+        "example": "The local culture is rich and diverse in this country.",
+        "example_ar": "الثقافة المحلية غنية ومتنوعة جداً في هذا البلد."
+    },
+    {
+        "word": "invent",
+        "pos": "فعل",
+        "meaning": "يخترع",
+        "example": "The scientist invented a new device that makes our lives easier.",
+        "example_ar": "قام العالم باختراع جهاز جديد يسهل حياتنا."
+    },
+    {
+        "word": "journalist",
+        "pos": "اسم",
+        "meaning": "صحفي",
+        "example": "The journalist investigated the story for a long time before he published it.",
+        "example_ar": "حقق الصحفي في القصة لفترة طويلة قبل أن ينشرها."
+    },
+    {
+        "word": "lifestyle",
+        "pos": "اسم",
+        "meaning": "أسلوب حياة",
+        "example": "Our lifestyle in the city is different from the countryside.",
+        "example_ar": "أسلوب حياتنا في المدينة يختلف عن الريف."
+    },
+    {
+        "word": "make a good impression",
+        "pos": "عبارة فعلية",
+        "meaning": "يترك انطباعاً جيداً",
+        "example": "It's important to make a good impression in interviews.",
+        "example_ar": "من المهم أن تترك انطباعاً جيداً في المقابلات."
+    },
+    {
+        "word": "manage",
+        "pos": "فعل",
+        "meaning": "يدير",
+        "example": "The manager manages the operations of the company.",
+        "example_ar": "يدير المدير العمليات اليومية في الشركة."
+    },
+    {
+        "word": "manners",
+        "pos": "اسم",
+        "meaning": "آداب",
+        "example": "Children must learn manners at an early age.",
+        "example_ar": "يجب على الأطفال تعلم الآداب في سن مبكرة."
+    },
+    {
+        "word": "match",
+        "pos": "فعل",
+        "meaning": "يطابق",
+        "example": "The colors she chose match perfectly with each other.",
+        "example_ar": "كانت الألوان التي اختارتها تطابق بعضها تماماً."
+    },
+    {
+        "word": "meaningful",
+        "pos": "صفة",
+        "meaning": "ذو معنى",
+        "example": "The conversation they had was deeply meaningful.",
+        "example_ar": "كان الحوار الذي دار بينهما ذا معنى عميق."
+    },
+    {
+        "word": "notice",
+        "pos": "فعل",
+        "meaning": "يلاحظ",
+        "example": "I noticed that she was anxious throughout the meeting.",
+        "example_ar": "لاحظت أنها كانت قلقة طوال الاجتماع."
+    },
+    {
+        "word": "object",
+        "pos": "اسم",
+        "meaning": "شيء / جسم",
+        "example": "There is a strange object on the table.",
+        "example_ar": "يوجد شيء غريب على الطاولة."
+    },
+    {
+        "word": "original",
+        "pos": "صفة",
+        "meaning": "أصلي",
+        "example": "The original idea was very innovative.",
+        "example_ar": "كانت الفكرة الأصلية مبتكرة جداً."
+    },
+    {
+        "word": "pace",
+        "pos": "اسم",
+        "meaning": "سرعة / وتيرة",
+        "example": "He had to keep up with the fast pace of work in the company.",
+        "example_ar": "كان عليه أن يواكب وتيرة العمل السريعة في الشركة."
+    },
+    {
+        "word": "participant",
+        "pos": "اسم",
+        "meaning": "مشارك",
+        "example": "He was the only participant who attended the meeting.",
+        "example_ar": "كان هو المشارك الوحيد الذي حضر الاجتماع."
+    },
+    {
+        "word": "pass down",
+        "pos": "عبارة فعلية",
+        "meaning": "يورّث",
+        "example": "This craft is usually passed down through generations.",
+        "example_ar": "عادة ما يتم توريث هذه الحرفة عبر الأجيال."
+    },
+    {
+        "word": "peaceful",
+        "pos": "صفة",
+        "meaning": "هادئ",
+        "example": "The atmosphere in the park was very peaceful in the morning.",
+        "example_ar": "كان الجو في الحديقة هادئاً جداً في الصباح."
+    },
+    {
+        "word": "performance",
+        "pos": "اسم",
+        "meaning": "أداء",
+        "example": "The team's performance in the match was excellent.",
+        "example_ar": "كان أداء الفريق في المباراة رائعاً."
+    },
+    {
+        "word": "period",
+        "pos": "اسم",
+        "meaning": "فترة زمنية",
+        "example": "The break period was very short between the meetings.",
+        "example_ar": "كانت فترة الراحة قصيرة جداً بين الاجتماعات."
+    },
+    {
+        "word": "physical",
+        "pos": "اسم",
+        "meaning": "فحص طبي شامل",
+        "example": "I need to get a physical before joining the team.",
+        "example_ar": "أحتاج إلى إجراء فحص طبي شامل قبل الانضمام إلى الفريق."
+    },
+    {
+        "word": "poison",
+        "pos": "اسم",
+        "meaning": "سم",
+        "example": "You must handle poisons carefully as they can be deadly.",
+        "example_ar": "يجب أن تتعامل بحذر مع السموم لأنها قد تكون قاتلة."
+    },
+    {
+        "word": "polite",
+        "pos": "صفة",
+        "meaning": "مهذب",
+        "example": "He is always polite in his dealings with others.",
+        "example_ar": "هو شخص مهذب دائماً في تعامله مع الآخرين."
+    },
+    {
+        "word": "positive",
+        "pos": "صفة",
+        "meaning": "إيجابي",
+        "example": "You should have a positive outlook on the future.",
+        "example_ar": "يجب أن تكون لديك نظرة إيجابية تجاه المستقبل."
+    },
+    {
+        "word": "post",
+        "pos": "فعل",
+        "meaning": "ينشر",
+        "example": "He decided to post a new picture on his social media account.",
+        "example_ar": "قرر أن ينشر صورة جديدة على حسابه في وسائل التواصل الاجتماعي."
+    },
+    {
+        "word": "postage",
+        "pos": "اسم",
+        "meaning": "رسوم البريد",
+        "example": "You need to pay for postage before sending the package.",
+        "example_ar": "يجب أن تدفع رسوم البريد قبل إرسال الطرد."
+    },
+    {
+        "word": "potential",
+        "pos": "صفة",
+        "meaning": "محتمل",
+        "example": "The store is trying to attract potential customers.",
+        "example_ar": "يحاول المتجر جذب زبائن محتملين."
+    },
+    {
+        "word": "predator",
+        "pos": "اسم",
+        "meaning": "مفترس",
+        "example": "The lion is one of the predators in the food chain.",
+        "example_ar": "الأسد هو أحد المفترسين في السلسلة الغذائية."
+    },
+    {
+        "word": "pride",
+        "pos": "اسم",
+        "meaning": "فخر",
+        "example": "He feels pride when he achieves his personal goals.",
+        "example_ar": "يشعر بالفخر عندما يحقق أهدافه الشخصية."
+    },
+    {
+        "word": "principal",
+        "pos": "اسم",
+        "meaning": "مدير",
+        "example": "The principal is responsible for making decisions at the school.",
+        "example_ar": "المدير هو المسؤول عن اتخاذ القرارات في المدرسة."
+    },
+    {
+        "word": "privacy",
+        "pos": "اسم",
+        "meaning": "خصوصية",
+        "example": "One should respect others' privacy and not interfere in their affairs.",
+        "example_ar": "يجب أن تحترم خصوصية الآخرين وعدم التدخل في شؤونهم."
+    },
+    {
+        "word": "process",
+        "pos": "فعل",
+        "meaning": "يعالج (المعلومات)",
+        "example": "Our brain processes information while we sleep.",
+        "example_ar": "يعالج دماغنا المعلومات أثناء النوم."
+    },
+    {
+        "word": "productive",
+        "pos": "صفة",
+        "meaning": "منتج",
+        "example": "This day was very productive; we accomplished many tasks.",
+        "example_ar": "كان اليوم منتجاً للغاية، أنجزنا العديد من المهام."
+    },
+    {
+        "word": "provide",
+        "pos": "فعل",
+        "meaning": "يوفر / يقدم",
+        "example": "The school provides all the study materials online.",
+        "example_ar": "توفر المدرسة جميع المواد الدراسية عبر الإنترنت."
+    },
+    {
+        "word": "psychologist",
+        "pos": "اسم",
+        "meaning": "عالم نفس",
+        "example": "The psychologist helps people cope with their issues.",
+        "example_ar": "يعمل عالم النفس على مساعدة الناس في التعامل مع مشاكلهم."
+    },
+    {
+        "word": "psychology",
+        "pos": "اسم",
+        "meaning": "علم النفس",
+        "example": "Psychology studies human behavior and how different factors affect it.",
+        "example_ar": "علم النفس يدرس سلوك الإنسان وكيفية تأثير العوامل المختلفة عليه."
+    },
+    {
+        "word": "purchase",
+        "pos": "اسم",
+        "meaning": "شراء",
+        "example": "The purchase was quick and easy at the store.",
+        "example_ar": "كانت عملية الشراء سهلة وسريعة في المتجر."
+    },
+    {
+        "word": "react",
+        "pos": "فعل",
+        "meaning": "يتفاعل",
+        "example": "He reacted quickly to the news he heard.",
+        "example_ar": "كان يتفاعل بشكل سريع مع الأخبار التي سمعها."
+    },
+    {
+        "word": "realistic",
+        "pos": "صفة",
+        "meaning": "واقعي",
+        "example": "His goals were realistic, and he worked to achieve them.",
+        "example_ar": "كانت أهدافه واقعية وسعى لتحقيقها."
+    },
+    {
+        "word": "realize",
+        "pos": "فعل",
+        "meaning": "يدرك",
+        "example": "He realized he needed more time to rest.",
+        "example_ar": "أدرك أنه كان بحاجة إلى مزيد من الوقت للراحة."
+    },
+    {
+        "word": "reason",
+        "pos": "اسم",
+        "meaning": "سبب",
+        "example": "I didn't understand the reason for your lateness.",
+        "example_ar": "لم أفهم سبب تأخرك في الحضور."
+    },
+    {
+        "word": "reasonable",
+        "pos": "صفة",
+        "meaning": "معقول (السعر)",
+        "example": "The prices at this restaurant are reasonable.",
+        "example_ar": "الأسعار في هذا المطعم معقولة."
+    },
+    {
+        "word": "recommend",
+        "pos": "فعل",
+        "meaning": "يوصي",
+        "example": "I recommend reading this book for more information.",
+        "example_ar": "أوصي بقراءة هذا الكتاب للحصول على مزيد من المعلومات."
+    },
+    {
+        "word": "record",
+        "pos": "اسم",
+        "meaning": "سجل",
+        "example": "The library keeps records of all the families in the city.",
+        "example_ar": "تحتفظ المكتبة بسجلات لكل العائلات في المدينة."
+    },
+    {
+        "word": "relationship",
+        "pos": "اسم",
+        "meaning": "علاقة",
+        "example": "They have a strong relationship, and they are still close friends after many years.",
+        "example_ar": "تربطهم علاقة قوية، وما زالوا أصدقاء مقربين بعد سنوات طويلة."
+    },
+    {
+        "word": "replace",
+        "pos": "فعل",
+        "meaning": "يستبدل",
+        "example": "They decided to replace the departing employee with the new assistant.",
+        "example_ar": "قرروا استبدال الموظف الذي غادر بالمساعد الجديد."
+    },
+    {
+        "word": "represent",
+        "pos": "فعل",
+        "meaning": "يرمز إلى",
+        "example": "In many countries, the color green represents nature.",
+        "example_ar": "في كثير من الدول يرمز اللون الأخضر إلى الطبيعة."
+    },
+    {
+        "word": "custom",
+        "pos": "اسم",
+        "meaning": "عادة",
+        "example": "It's a custom here to exchange gifts during holidays.",
+        "example_ar": "من العادات هنا تبادل الهدايا في العطلات."
+    },
+    {
+        "word": "database",
+        "pos": "اسم",
+        "meaning": "قاعدة بيانات",
+        "example": "The engineer must update the database regularly.",
+        "example_ar": "يجب على المهندس تحديث قاعدة البيانات بانتظام."
+    },
+    {
+        "word": "deal with",
+        "pos": "عبارة فعلية",
+        "meaning": "التعامل مع",
+        "example": "You must deal with challenges with a positive attitude.",
+        "example_ar": "يجب أن تتعامل مع التحديات بروح إيجابية."
+    },
+    {
+        "word": "decline",
+        "pos": "فعل",
+        "meaning": "ينخفض / يتراجع",
+        "example": "The number of visitors declined last year.",
+        "example_ar": "انخفض عدد الزوار في السنة الماضية."
+    },
+    {
+        "word": "decrease",
+        "pos": "فعل",
+        "meaning": "ينخفض",
+        "example": "The number of visitors decreased significantly this year.",
+        "example_ar": "انخفض عدد الزوار بشكل ملحوظ هذا العام."
+    },
+    {
+        "word": "depend on",
+        "pos": "عبارة فعلية",
+        "meaning": "يعتمد على",
+        "example": "Successful companies depend on continuous innovation.",
+        "example_ar": "تعتمد الشركات الناجحة على الابتكار المستمر."
+    },
+    {
+        "word": "dependable",
+        "pos": "صفة",
+        "meaning": "موثوق / يمكن الاعتماد عليه",
+        "example": "He is a dependable person you can rely on at any time.",
+        "example_ar": "هو شخص موثوق يمكن الاعتماد عليه في أي وقت."
+    },
+    {
+        "word": "dependent on",
+        "pos": "عبارة وصفية",
+        "meaning": "معتمد على",
+        "example": "He is a person dependent on others to make his decisions.",
+        "example_ar": "هو شخص معتمد على الآخرين في اتخاذ قراراته."
+    },
+    {
+        "word": "design",
+        "pos": "فعل",
+        "meaning": "يصمم",
+        "example": "The designer started to design the new website interface.",
+        "example_ar": "المصمم بدأ بتصميم الواجهة الجديدة للموقع الإلكتروني."
+    },
+    {
+        "word": "developer",
+        "pos": "اسم",
+        "meaning": "مطور",
+        "example": "The developer is working on improving the mobile app's performance.",
+        "example_ar": "المطور يعمل على تحسين أداء التطبيق المحمول."
+    },
+    {
+        "word": "digital",
+        "pos": "صفة",
+        "meaning": "رقمي",
+        "example": "Teachers use more digital tools in education these days.",
+        "example_ar": "يستخدم المعلمون أدوات رقمية أكثر في التعليم هذه الأيام."
+    },
+    {
+        "word": "disconnect",
+        "pos": "فعل",
+        "meaning": "يفصل",
+        "example": "We disconnected the devices from the network to avoid any technical issues.",
+        "example_ar": "فصلنا الأجهزة عن الشبكة لتجنب أي مشاكل تقنية."
+    },
+    {
+        "word": "encourage",
+        "pos": "فعل",
+        "meaning": "يشجع",
+        "example": "We encourage students to participate in school activities.",
+        "example_ar": "نحن نشجع الطلاب على المشاركة في الأنشطة المدرسية."
+    },
+    {
+        "word": "energy",
+        "pos": "اسم",
+        "meaning": "طاقة",
+        "example": "Everyone needs to recharge their energy after a long day of work.",
+        "example_ar": "يحتاج الجميع إلى تجديد طاقتهم بعد يوم طويل من العمل."
+    },
+    {
+        "word": "enormous",
+        "pos": "صفة",
+        "meaning": "ضخم",
+        "example": "The enormous project required a lot of work and resources.",
+        "example_ar": "كان المشروع الضخم يتطلب الكثير من العمل والموارد."
+    },
+    {
+        "word": "entertainment",
+        "pos": "اسم",
+        "meaning": "ترفيه",
+        "example": "The entertainment show at the party was very enjoyable.",
+        "example_ar": "كان العرض الترفيهي في الحفل ممتعاً للغاية."
+    },
+    {
+        "word": "enthusiasm",
+        "pos": "اسم",
+        "meaning": "حماس",
+        "example": "He had great enthusiasm when starting the new project.",
+        "example_ar": "كان لديه حماس كبير عندما بدأ المشروع الجديد."
+    },
+    {
+        "word": "environment",
+        "pos": "اسم",
+        "meaning": "بيئة",
+        "example": "We must work together to protect the environment.",
+        "example_ar": "يجب أن نعمل معاً للحفاظ على البيئة."
+    },
+    {
+        "word": "equipment",
+        "pos": "اسم",
+        "meaning": "معدات",
+        "example": "The new equipment will help improve productivity.",
+        "example_ar": "المعدات الجديدة ستساعد في تحسين الإنتاجية."
+    },
+    {
+        "word": "essential",
+        "pos": "صفة",
+        "meaning": "أساسي",
+        "example": "Education is essential for the success of any society.",
+        "example_ar": "التعليم أساسي لنجاح أي مجتمع."
+    },
+    {
+        "word": "establish",
+        "pos": "فعل",
+        "meaning": "يؤسس",
+        "example": "The government established a new institution to support small businesses.",
+        "example_ar": "قامت الحكومة بتأسيس مؤسسة جديدة لدعم الشركات الصغيرة."
+    },
+    {
+        "word": "etiquette",
+        "pos": "اسم",
+        "meaning": "آداب السلوك",
+        "example": "Everyone should follow proper etiquette in formal meetings.",
+        "example_ar": "يجب على الجميع اتباع آداب التعامل في الاجتماعات الرسمية."
+    },
+    {
+        "word": "eventually",
+        "pos": "ظرف",
+        "meaning": "في النهاية",
+        "example": "Eventually, all issues were resolved successfully.",
+        "example_ar": "في النهاية، تم حل جميع القضايا بنجاح."
+    },
+    {
+        "word": "examine",
+        "pos": "فعل",
+        "meaning": "يفحص",
+        "example": "The doctor needs to examine the patient carefully before diagnosing the illness.",
+        "example_ar": "يجب على الطبيب فحص المريض بدقة قبل تشخيص المرض."
+    },
+    {
+        "word": "expand",
+        "pos": "فعل",
+        "meaning": "يوسع",
+        "example": "The company plans to expand its services in the global market.",
+        "example_ar": "تخطط الشركة لتوسيع نطاق خدماتها في السوق العالمية."
+    },
+    {
+        "word": "expert",
+        "pos": "اسم",
+        "meaning": "خبير",
+        "example": "He is an expert in artificial intelligence and has many books.",
+        "example_ar": "هو خبير في مجال الذكاء الاصطناعي وله العديد من الكتب."
+    },
+    {
+        "word": "express",
+        "pos": "فعل",
+        "meaning": "يعبر",
+        "example": "Not everyone can express their feelings easily.",
+        "example_ar": "لا يستطيع الجميع التعبير عن مشاعرهم بسهولة."
+    },
+    {
+        "word": "face-to-face",
+        "pos": "عبارة",
+        "meaning": "وجه لوجه",
+        "example": "Some people prefer face-to-face meetings rather than online communication.",
+        "example_ar": "يفضل البعض اللقاء وجه لوجه بدلاً من التواصل عبر الإنترنت."
+    },
+    {
+        "word": "fail",
+        "pos": "فعل",
+        "meaning": "يفشل",
+        "example": "The project failed at first due to a lack of resources.",
+        "example_ar": "فشل المشروع في البداية بسبب نقص الموارد."
+    },
+    {
+        "word": "failure",
+        "pos": "اسم",
+        "meaning": "فشل",
+        "example": "Failure in the test was a valuable lesson for him.",
+        "example_ar": "كان الفشل في الاختبار بمثابة درس قيم له."
+    },
+    {
+        "word": "find",
+        "pos": "فعل",
+        "meaning": "يجد",
+        "example": "We found a solution to the problem after a lot of research.",
+        "example_ar": "وجدنا حل المشكلة بعد الكثير من البحث."
+    },
+    {
+        "word": "find out",
+        "pos": "عبارة فعلية",
+        "meaning": "يكتشف",
+        "example": "I need to find out more information about this topic.",
+        "example_ar": "أحتاج إلى اكتشاف المزيد من المعلومات حول هذا الموضوع."
+    },
+    {
+        "word": "firmly",
+        "pos": "ظرف",
+        "meaning": "بإحكام / بقوة",
+        "example": "Hold the rope firmly.",
+        "example_ar": "امسك الحبل بإحكام."
+    },
+    {
+        "word": "forever",
+        "pos": "ظرف",
+        "meaning": "للأبد",
+        "example": "These memories will stay with us forever.",
+        "example_ar": "ستكون هذه الذكريات معنا للأبد."
+    },
+    {
+        "word": "friendship",
+        "pos": "اسم",
+        "meaning": "صداقة",
+        "example": "True friendship lasts forever.",
+        "example_ar": "الصداقة الحقيقية تدوم مدى الحياة."
+    },
+    {
+        "word": "frustrated",
+        "pos": "صفة",
+        "meaning": "محبط",
+        "example": "He was frustrated after failing to reach his goal.",
+        "example_ar": "كان محبطاً بعد فشله في تحقيق هدفه."
+    },
+    {
+        "word": "gesture",
+        "pos": "اسم",
+        "meaning": "إيماءة",
+        "example": "His gesture was an expression of gratitude for his help.",
+        "example_ar": "كانت إيماءته تعبيراً عن الامتنان تجاه مساعدته."
+    },
+    {
+        "word": "get along",
+        "pos": "عبارة فعلية",
+        "meaning": "ينسجم",
+        "example": "The team gets along well despite their differences.",
+        "example_ar": "ينسجم الفريق بشكل جيد رغم اختلافاتهم."
+    },
+    {
+        "word": "get the point",
+        "pos": "عبارة فعلية",
+        "meaning": "يفهم المقصود",
+        "example": "I didn't get the point he was trying to make.",
+        "example_ar": "لم أفهم المقصود من كلامه."
+    },
+    {
+        "word": "goal",
+        "pos": "اسم",
+        "meaning": "هدف",
+        "example": "His goal was to become a well-known engineer.",
+        "example_ar": "كان هدفه أن يصبح مهندساً معروفاً."
+    },
+    {
+        "word": "headline",
+        "pos": "اسم",
+        "meaning": "عنوان رئيسي",
+        "example": "The headline in the newspaper was about the elections.",
+        "example_ar": "كان العنوان الرئيسي في الصحيفة عن الانتخابات."
+    },
+    {
+        "word": "hide",
+        "pos": "فعل",
+        "meaning": "يختبئ",
+        "example": "I decided to hide from sight during the storm.",
+        "example_ar": "قررت أن أختبئ عن الأنظار أثناء العاصفة."
+    },
+    {
+        "word": "identity",
+        "pos": "اسم",
+        "meaning": "هوية",
+        "example": "Everyone should understand their cultural identity.",
+        "example_ar": "يجب على كل شخص فهم هويته الثقافية."
+    },
+    {
+        "word": "improve",
+        "pos": "فعل",
+        "meaning": "يحسن",
+        "example": "We can improve our skills if we practice regularly.",
+        "example_ar": "يمكننا تحسين مهاراتنا إذا تدربنا بانتظام."
+    },
+    {
+        "word": "increase",
+        "pos": "اسم",
+        "meaning": "زيادة",
+        "example": "There was an increase in subscribers this year.",
+        "example_ar": "هناك زيادة في عدد المشتركين هذا العام."
+    },
+    {
+        "word": "influence",
+        "pos": "اسم / فعل",
+        "meaning": "تأثير",
+        "example": "He had a great influence on the decision-making.",
+        "example_ar": "كان له تأثير كبير على اتخاذ القرار."
+    },
+    {
+        "word": "informal",
+        "pos": "صفة",
+        "meaning": "غير رسمي",
+        "example": "The meeting was informal, but very useful.",
+        "example_ar": "كان اللقاء غير رسمي، ولكن مفيد للغاية."
+    },
+    {
+        "word": "inherit",
+        "pos": "فعل",
+        "meaning": "يرث",
+        "example": "She inherited her mother's green eyes.",
+        "example_ar": "ورثت عيني أمها الخضراوين."
+    },
+    {
+        "word": "input",
+        "pos": "اسم",
+        "meaning": "مساهمة / رأي",
+        "example": "Thank you for your input during the meeting.",
+        "example_ar": "شكراً على مساهمتك خلال الاجتماع."
+    },
+    {
+        "word": "insect",
+        "pos": "اسم",
+        "meaning": "حشرة",
+        "example": "The insect was very annoying in the room.",
+        "example_ar": "كانت الحشرة مزعجة جداً في الغرفة."
+    },
+    {
+        "word": "instant",
+        "pos": "صفة",
+        "meaning": "فوري",
+        "example": "The instant solution was the best in that situation.",
+        "example_ar": "كان الحل الفوري هو الأفضل في تلك الحالة."
+    },
+    {
+        "word": "interact",
+        "pos": "فعل",
+        "meaning": "يتفاعل",
+        "example": "Students must interact with teachers during lessons.",
+        "example_ar": "يجب أن يتفاعل الطلاب مع المعلمين خلال الدروس."
+    },
+    {
+        "word": "internal",
+        "pos": "صفة",
+        "meaning": "داخلي",
+        "example": "There is an internal report that details the project.",
+        "example_ar": "هناك تقرير داخلي يوضح كل التفاصيل عن المشروع."
+    },
+    {
+        "word": "interrupt",
+        "pos": "فعل",
+        "meaning": "يقاطع",
+        "example": "You should not interrupt someone while they are speaking.",
+        "example_ar": "لا يجب أن تقاطع أحداً أثناء حديثه."
+    },
+    {
+        "word": "researcher",
+        "pos": "اسم",
+        "meaning": "باحث",
+        "example": "The researchers are studying the effects of climate change.",
+        "example_ar": "الباحثون يعملون على دراسة تأثيرات التغير المناخي."
+    },
+    {
+        "word": "respect",
+        "pos": "اسم",
+        "meaning": "احترام",
+        "example": "Respect is the foundation of any good relationship.",
+        "example_ar": "الاحترام هو أساس أي علاقة جيدة."
+    },
+    {
+        "word": "respond",
+        "pos": "فعل",
+        "meaning": "يرد",
+        "example": "One should respond to messages in a timely manner.",
+        "example_ar": "يجب أن يرد الشخص على الرسائل في الوقت المناسب."
+    },
+    {
+        "word": "responsibility",
+        "pos": "اسم",
+        "meaning": "مسؤولية",
+        "example": "The responsibility lies with the manager to ensure smooth operations.",
+        "example_ar": "تقع المسؤولية على عاتق المدير لضمان سير العمل بسلاسة."
+    },
+    {
+        "word": "review",
+        "pos": "اسم",
+        "meaning": "مراجعة",
+        "example": "I read the review of the movie before going to watch it.",
+        "example_ar": "قرأت المراجعة الخاصة بالفيلم قبل أن أذهب لمشاهدته."
+    },
+    {
+        "word": "rude",
+        "pos": "صفة",
+        "meaning": "فظ",
+        "example": "His behavior was rude and unacceptable.",
+        "example_ar": "كان تصرفه فظاً وغير مقبول."
+    },
+    {
+        "word": "scary",
+        "pos": "صفة",
+        "meaning": "مخيف",
+        "example": "The movie was very scary and terrified everyone.",
+        "example_ar": "الفيلم كان مخيفاً للغاية وأثار فزع الجميع."
+    },
+    {
+        "word": "scream",
+        "pos": "فعل",
+        "meaning": "يصرخ",
+        "example": "I screamed when I saw the spider in the room.",
+        "example_ar": "صرخت عندما رأيت العنكبوت في الغرفة."
+    },
+    {
+        "word": "search",
+        "pos": "فعل",
+        "meaning": "يبحث",
+        "example": "We started searching for solutions to the delay issue.",
+        "example_ar": "بدأنا في البحث عن حلول لمشكلة التأخير."
+    },
+    {
+        "word": "separate",
+        "pos": "صفة",
+        "meaning": "منفصل",
+        "example": "The children need separate bedrooms.",
+        "example_ar": "يحتاج الأطفال إلى غرف نوم منفصلة."
+    },
+    {
+        "word": "service",
+        "pos": "اسم",
+        "meaning": "خدمة",
+        "example": "The customer service at the restaurant was excellent.",
+        "example_ar": "كانت خدمة الزبائن في المطعم ممتازة."
+    },
+    {
+        "word": "shape",
+        "pos": "اسم",
+        "meaning": "شكل",
+        "example": "The table is round in shape.",
+        "example_ar": "الطاولة دائرية الشكل."
+    },
+    {
+        "word": "shout out",
+        "pos": "عبارة فعلية",
+        "meaning": "ينادي بصوت عالٍ",
+        "example": "He shouted out my name from across the street.",
+        "example_ar": "نادى اسمي بصوت عالٍ من الجهة الأخرى من الشارع."
+    },
+    {
+        "word": "silly",
+        "pos": "صفة",
+        "meaning": "سخيف",
+        "example": "The children's behavior at the party was very silly.",
+        "example_ar": "تصرفات الأطفال في الحفل كانت سخيفة جداً."
+    },
+    {
+        "word": "situation",
+        "pos": "اسم",
+        "meaning": "موقف",
+        "example": "His health situation required special care.",
+        "example_ar": "كانت الحالة الصحية له تتطلب رعاية خاصة."
+    },
+    {
+        "word": "skin",
+        "pos": "اسم",
+        "meaning": "جلد",
+        "example": "You should protect your skin from harmful sun rays.",
+        "example_ar": "يجب أن تحمي بشرتك من أشعة الشمس الضارة."
+    },
+    {
+        "word": "skip",
+        "pos": "فعل",
+        "meaning": "يتخطى",
+        "example": "I decided to skip the last class because I was tired.",
+        "example_ar": "قررت أن أغيب عن الحصة الأخيرة لأنني كنت متعباً."
+    },
+    {
+        "word": "slave",
+        "pos": "اسم",
+        "meaning": "عبد",
+        "example": "In the past, there were many slaves working on farms.",
+        "example_ar": "في الماضي كان هناك العديد من العبيد الذين يعملون في المزارع."
+    },
+    {
+        "word": "social",
+        "pos": "صفة",
+        "meaning": "اجتماعي",
+        "example": "He is a social person who enjoys interacting with others.",
+        "example_ar": "هو شخص اجتماعي يحب التفاعل مع الآخرين."
+    },
+    {
+        "word": "society",
+        "pos": "اسم",
+        "meaning": "مجتمع",
+        "example": "Society must take care of environmental issues.",
+        "example_ar": "يجب على المجتمع أن يعتني بمشاكل البيئة."
+    },
+    {
+        "word": "solid",
+        "pos": "صفة",
+        "meaning": "سادة (لون واحد)",
+        "example": "He painted the door solid black.",
+        "example_ar": "دهن الباب باللون الأسود السادة."
+    },
+    {
+        "word": "specific",
+        "pos": "صفة",
+        "meaning": "محدد",
+        "example": "I asked him to provide specific suggestions for the project.",
+        "example_ar": "طلبت منه تقديم اقتراحات محددة للمشروع."
+    },
+    {
+        "word": "spread",
+        "pos": "فعل",
+        "meaning": "ينتشر",
+        "example": "The virus started spreading quickly throughout the city.",
+        "example_ar": "بدأ الفيروس ينتشر بسرعة في أنحاء المدينة."
+    },
+    {
+        "word": "straight",
+        "pos": "صفة",
+        "meaning": "مستقيم",
+        "example": "Follow the straight road to reach your destination.",
+        "example_ar": "اتبع الطريق المستقيم للوصول إلى وجهتك."
+    },
+    {
+        "word": "strange",
+        "pos": "صفة",
+        "meaning": "غريب",
+        "example": "There was something strange about his behavior that night.",
+        "example_ar": "كان هناك شيء غريب في تصرفاته تلك الليلة."
+    },
+    {
+        "word": "strength",
+        "pos": "اسم",
+        "meaning": "نقطة قوة",
+        "example": "Patience is one of her greatest strengths.",
+        "example_ar": "الصبر من أكبر نقاط قوتها."
+    },
+    {
+        "word": "stress",
+        "pos": "اسم",
+        "meaning": "توتر",
+        "example": "Many people feel stress due to work.",
+        "example_ar": "يشعر الكثير من الأشخاص بالتوتر بسبب العمل."
+    },
+    {
+        "word": "study",
+        "pos": "اسم",
+        "meaning": "دراسة",
+        "example": "A new study shows that sleep helps memory.",
+        "example_ar": "تظهر دراسة جديدة أن النوم يساعد الذاكرة."
+    },
+    {
+        "word": "survive",
+        "pos": "فعل",
+        "meaning": "ينجو",
+        "example": "Many learned how to survive in difficult conditions.",
+        "example_ar": "تعلم الكثيرون كيفية البقاء على قيد الحياة في الظروف الصعبة."
+    },
+    {
+        "word": "take care of",
+        "pos": "عبارة فعلية",
+        "meaning": "يعتني بـ",
+        "example": "The doctor must take care of the patient's health properly.",
+        "example_ar": "يجب على الطبيب أن يعتني بصحة المريض بشكل جيد."
+    },
+    {
+        "word": "take part in",
+        "pos": "عبارة فعلية",
+        "meaning": "يشارك في",
+        "example": "He was excited to take part in all school activities.",
+        "example_ar": "كان متحمساً للمشاركة في جميع الأنشطة المدرسية."
+    },
+    {
+        "word": "talent",
+        "pos": "اسم",
+        "meaning": "موهبة",
+        "example": "He has great talent in playing the piano.",
+        "example_ar": "لديه موهبة كبيرة في العزف على البيانو."
+    },
+    {
+        "word": "technology",
+        "pos": "اسم",
+        "meaning": "تكنولوجيا",
+        "example": "Modern technology changes the way we live every day.",
+        "example_ar": "التكنولوجيا الحديثة تغيّر طريقة حياتنا كل يوم."
+    },
+    {
+        "word": "tendency",
+        "pos": "اسم",
+        "meaning": "ميل",
+        "example": "He has a tendency to arrive late.",
+        "example_ar": "لديه ميل إلى التأخر في الحضور."
+    },
+    {
+        "word": "traditional",
+        "pos": "صفة",
+        "meaning": "تقليدي",
+        "example": "The family keeps its traditional values from one generation to the next.",
+        "example_ar": "تحافظ العائلة على قيمها التقليدية من جيل إلى جيل."
+    },
+    {
+        "word": "trend",
+        "pos": "اسم",
+        "meaning": "اتجاه",
+        "example": "The trend towards healthy food is very popular these days.",
+        "example_ar": "الاتجاه نحو الأكل الصحي منتشر جداً هذه الأيام."
+    },
+    {
+        "word": "twin",
+        "pos": "اسم",
+        "meaning": "توأم",
+        "example": "They are identical twins with the same features.",
+        "example_ar": "هما توأمان متطابقان ولهما نفس الملامح."
+    },
+    {
+        "word": "typical",
+        "pos": "صفة",
+        "meaning": "نموذجي",
+        "example": "This behavior was typical for his personality.",
+        "example_ar": "كان هذا التصرف نموذجياً لشخصيته."
+    },
+    {
+        "word": "unaware",
+        "pos": "صفة",
+        "meaning": "غير مدرك",
+        "example": "She was unaware of the changes happening around her.",
+        "example_ar": "كانت غير مدركة للتغييرات التي تحدث حولها."
+    },
+    {
+        "word": "under pressure",
+        "pos": "شبه جملة",
+        "meaning": "تحت الضغط",
+        "example": "He was working under pressure all day to finish the project.",
+        "example_ar": "كان يعمل تحت الضغط طوال اليوم لإنهاء المشروع."
+    },
+    {
+        "word": "unfair",
+        "pos": "صفة",
+        "meaning": "غير عادل",
+        "example": "The decision in the match was unfair.",
+        "example_ar": "كان الحكم في المباراة غير عادل."
+    },
+    {
+        "word": "unique",
+        "pos": "صفة",
+        "meaning": "فريد",
+        "example": "She has a unique painting style that sets her apart from others.",
+        "example_ar": "لديها أسلوب فريد في الرسم يميزها عن الآخرين."
+    },
+    {
+        "word": "unity",
+        "pos": "اسم",
+        "meaning": "وحدة",
+        "example": "Unity among team members is the key to success.",
+        "example_ar": "الوحدة بين أفراد الفريق هي مفتاح النجاح."
+    },
+    {
+        "word": "universal",
+        "pos": "صفة",
+        "meaning": "عالمي",
+        "example": "Human values are universal and should be respected everywhere.",
+        "example_ar": "القيم الإنسانية هي قيم عالمية يجب أن تحترم في كل مكان."
+    },
+    {
+        "word": "update",
+        "pos": "فعل",
+        "meaning": "يحدث",
+        "example": "The system was updated to improve performance.",
+        "example_ar": "تم تحديث النظام لتحسين الأداء."
+    },
+    {
+        "word": "useful",
+        "pos": "صفة",
+        "meaning": "مفيد",
+        "example": "The advice he gave was very useful in improving the project.",
+        "example_ar": "كانت النصائح التي قدمها مفيدة جداً في تحسين المشروع."
+    },
+    {
+        "word": "valuable",
+        "pos": "صفة",
+        "meaning": "قيّم",
+        "example": "This information will be very valuable for future research.",
+        "example_ar": "هذه المعلومات ستكون قيمة جداً للبحث المستقبلي."
+    },
+    {
+        "word": "variety",
+        "pos": "اسم",
+        "meaning": "تنوع",
+        "example": "There is a great variety of foods offered by these restaurants.",
+        "example_ar": "هناك تنوع كبير في الأطعمة التي تقدمها هذه المطاعم."
+    },
+    {
+        "word": "version",
+        "pos": "اسم",
+        "meaning": "إصدار",
+        "example": "The new version of the program includes additional features.",
+        "example_ar": "الإصدار الجديد من البرنامج يحتوي على مزايا إضافية."
+    },
+    {
+        "word": "violence",
+        "pos": "اسم",
+        "meaning": "عنف",
+        "example": "We must work together to reduce violence in society.",
+        "example_ar": "يجب علينا العمل معاً للحد من العنف في المجتمع."
+    },
+    {
+        "word": "warning",
+        "pos": "اسم",
+        "meaning": "تحذير",
+        "example": "There was a warning about the severe storms in the area.",
+        "example_ar": "كان هناك تحذير من العواصف الشديدة في المنطقة."
+    },
+    {
+        "word": "wealthy",
+        "pos": "صفة",
+        "meaning": "غني",
+        "example": "The businessman became wealthy thanks to his smart investments.",
+        "example_ar": "أصبح رجل الأعمال غنياً بفضل استثماراته الذكية."
+    },
+    {
+        "word": "wheel",
+        "pos": "اسم",
+        "meaning": "عجلة",
+        "example": "He needed to fix the wheel before he could drive.",
+        "example_ar": "كان يحتاج إلى إصلاح العجلة قبل أن يتمكن من القيادة."
+    },
+    {
+        "word": "wing",
+        "pos": "اسم",
+        "meaning": "جناح",
+        "example": "The bird flies using its wings.",
+        "example_ar": "الطائر يطير باستخدام جناحيه."
+    }
+];
+
+    function shuffleArray(array) {
+      const arr = array.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    let tags = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    let queue = WORDS.map((_, i) => i);
+    let idx = 0;
+
+    const homeScreen = document.getElementById("homeScreen");
+    const studyScreen = document.getElementById("studyScreen");
+    const reviewScreen = document.getElementById("reviewScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const card = document.getElementById("card");
+    const wordText = document.getElementById("wordText");
+    const posText = document.getElementById("posText");
+    const meaningText = document.getElementById("meaningText");
+    const exampleEnText = document.getElementById("exampleEnText");
+    const exampleArText = document.getElementById("exampleArText");
+    const progressText = document.getElementById("progressText");
+    const statusText = document.getElementById("statusText");
+    const studyProgressBar = document.getElementById("studyProgressBar");
+    const reviewCount = document.getElementById("reviewCount");
+    const reviewList = document.getElementById("reviewList");
+
+    function saveTags() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tags));
+      updateStats();
+    }
+
+    function updateStats() {
+      const mastered = WORDS.filter((_, i) => tags[i] === "mastered").length;
+      const review = WORDS.filter((_, i) => tags[i] === "needs_review").length;
+      reviewCount.textContent = review;
+      document.getElementById("totalCount").textContent = WORDS.length;
+      document.getElementById("masteredCount").textContent = mastered;
+      document.getElementById("reviewStatCount").textContent = review;
+    }
+
+    function showScreen(name) {
+      homeScreen.classList.toggle("hidden", name !== "home");
+      studyScreen.classList.toggle("hidden", name !== "study");
+      reviewScreen.classList.toggle("hidden", name !== "review");
+      quizScreen.classList.toggle("hidden", name !== "quiz");
+      if (name === "review") renderReviewList();
+    }
+
+    function renderCard() {
+      if (!queue.length) {
+        wordText.textContent = "لا توجد كلمات هنا";
+        posText.textContent = "";
+        meaningText.textContent = "";
+        exampleEnText.textContent = "";
+        exampleArText.textContent = "";
+        progressText.textContent = "0 من 0";
+        studyProgressBar.style.width = "0%";
+        return;
+      }
+      const pos = idx % queue.length;
+      const wordIdx = queue[pos];
+      const item = WORDS[wordIdx];
+      card.classList.remove("revealed", "swipe-left", "swipe-right");
+      card.style.transform = "";
+      wordText.textContent = item.word;
+      posText.textContent = item.pos;
+      meaningText.textContent = item.meaning;
+      exampleEnText.textContent = item.example;
+      exampleArText.textContent = item.example_ar;
+      progressText.textContent = `بطاقة ${pos + 1} من ${queue.length}`;
+      studyProgressBar.style.width = `${((pos + 1) / queue.length) * 100}%`;
+      const tag = tags[wordIdx];
+      statusText.textContent = tag === "mastered" ? "متقن ✓" : tag === "needs_review" ? "يحتاج مراجعة" : "غير مصنّف";
+    }
+
+    function markCurrent(tag) {
+      if (!queue.length) return;
+      const wordIdx = queue[idx % queue.length];
+      tags[wordIdx] = tag;
+      saveTags();
+      idx = (idx + 1) % queue.length;
+      renderCard();
+    }
+
+    function startSession(indices) {
+      queue = indices.length ? indices : WORDS.map((_, i) => i);
+      idx = 0;
+      showScreen("study");
+      renderCard();
+    }
+
+    function renderReviewList() {
+      const items = WORDS.map((w, i) => ({ ...w, i })).filter(w => tags[w.i] === "needs_review");
+      if (!items.length) {
+        reviewList.innerHTML = "<p style='color:var(--muted); text-align:center; padding:12px;'>لا توجد كلمات في قائمة المراجعة حالياً — ممتاز!</p>";
+        return;
+      }
+      reviewList.innerHTML = items.map(w => `
+        <div class="review-item">
+          <div>
+            <strong style="direction:ltr; display:inline-block;">${w.word}</strong>
+            <span class="pos-badge" style="margin-right:6px;">${w.pos}</span>
+            <div style="color:var(--muted); font-size:13px; margin-top:4px;">${w.meaning}</div>
+            <div style="color:#bae6fd; font-size:12px; font-style:italic; direction:ltr; margin-top:2px;">${w.example}</div>
+            <div style="color:#94a3b8; font-size:12px;">${w.example_ar}</div>
+          </div>
+          <button onclick="removeFromReview(${w.i})" class="ok">إتقان</button>
+        </div>
+      `).join("");
+    }
+
+    window.removeFromReview = function(i) {
+      tags[i] = "mastered";
+      saveTags();
+      renderReviewList();
+    };
+
+    let quizQueue = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    const quizProgress = document.getElementById("quizProgress");
+    const quizScoreEl = document.getElementById("quizScore");
+    const quizProgressBar = document.getElementById("quizProgressBar");
+    const quizBody = document.getElementById("quizBody");
+    const quizResult = document.getElementById("quizResult");
+    const quizWord = document.getElementById("quizWord");
+    const quizPos = document.getElementById("quizPos");
+    const quizOptions = document.getElementById("quizOptions");
+    const quizNextBtn = document.getElementById("quizNextBtn");
+
+    function startQuiz() {
+      const allIndices = WORDS.map((_, i) => i);
+      quizQueue = shuffleArray(allIndices).slice(0, Math.min(25, WORDS.length));
+      quizIdx = 0;
+      quizScore = 0;
+      quizBody.classList.remove("hidden");
+      quizResult.classList.add("hidden");
+      showScreen("quiz");
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      quizNextBtn.classList.add("hidden");
+      const currentWordIdx = quizQueue[quizIdx];
+      const item = WORDS[currentWordIdx];
+
+      quizProgress.textContent = `سؤال ${quizIdx + 1} من ${quizQueue.length}`;
+      quizScoreEl.textContent = `النتيجة: ${quizScore}`;
+      quizProgressBar.style.width = `${((quizIdx + 1) / quizQueue.length) * 100}%`;
+      quizWord.textContent = item.word;
+      quizPos.textContent = item.pos;
+
+      const otherIndices = shuffleArray(WORDS.map((_, i) => i).filter(i => i !== currentWordIdx)).slice(0, 3);
+      const optionIndices = shuffleArray([currentWordIdx, ...otherIndices]);
+
+      quizOptions.innerHTML = "";
+      optionIndices.forEach(optIdx => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-opt";
+        btn.textContent = WORDS[optIdx].meaning;
+        btn.addEventListener("click", () => handleQuizAnswer(btn, optIdx === currentWordIdx, currentWordIdx));
+        quizOptions.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(clickedBtn, isCorrect, correctIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const buttons = quizOptions.querySelectorAll("button");
+      buttons.forEach(b => {
+        b.disabled = true;
+        if (b.textContent === WORDS[correctIdx].meaning) {
+          b.classList.add("correct");
+        }
+      });
+      if (isCorrect) {
+        quizScore++;
+        quizScoreEl.textContent = `النتيجة: ${quizScore}`;
+      } else {
+        clickedBtn.classList.add("wrong");
+      }
+      quizNextBtn.classList.remove("hidden");
+      quizNextBtn.textContent = (quizIdx + 1 < quizQueue.length) ? "السؤال التالي" : "عرض النتيجة";
+    }
+
+    quizNextBtn.addEventListener("click", () => {
+      quizIdx++;
+      if (quizIdx < quizQueue.length) {
+        renderQuizQuestion();
+      } else {
+        quizBody.classList.add("hidden");
+        quizResult.classList.remove("hidden");
+        document.getElementById("quizResultTitle").textContent = `انتهى الكويز! نتيجتك: ${quizScore} من ${quizQueue.length}`;
+        document.getElementById("quizResultSub").textContent =
+          quizScore === quizQueue.length
+            ? "أداء ممتاز جداً! استمر على هذا المستوى."
+            : "يمكنك إعادة الكويز بترتيب عشوائي جديد بدون تكرار في نفس الجولة.";
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (confirm("هل أنت متأكد من مسح جميع بيانات التقدم والمراجعة والبدء من جديد؟")) {
+        localStorage.removeItem(STORAGE_KEY);
+        tags = {};
+        idx = 0;
+        updateStats();
+        if (!studyScreen.classList.contains("hidden")) renderCard();
+        if (!reviewScreen.classList.contains("hidden")) renderReviewList();
+      }
+    });
+
+    card.addEventListener("click", () => card.classList.toggle("revealed"));
+    document.getElementById("masteredBtn").addEventListener("click", () => markCurrent("mastered"));
+    document.getElementById("needsReviewBtn").addEventListener("click", () => markCurrent("needs_review"));
+
+    document.getElementById("homeBtn").addEventListener("click", () => showScreen("home"));
+    document.getElementById("reviewTabBtn").addEventListener("click", () => showScreen("review"));
+    document.getElementById("quizTabBtn").addEventListener("click", startQuiz);
+    document.getElementById("startQuizBtn").addEventListener("click", startQuiz);
+    document.getElementById("quizRestartBtn").addEventListener("click", startQuiz);
+    document.getElementById("quizAgainBtn").addEventListener("click", startQuiz);
+    document.getElementById("quizBackHomeBtn").addEventListener("click", () => showScreen("home"));
+
+    document.getElementById("startOrdered").addEventListener("click", () => startSession(WORDS.map((_, i) => i)));
+    document.getElementById("orderBtn").addEventListener("click", () => startSession(WORDS.map((_, i) => i)));
+    document.getElementById("startRandom").addEventListener("click", () => startSession(shuffleArray(WORDS.map((_, i) => i))));
+    document.getElementById("shuffleBtn").addEventListener("click", () => startSession(shuffleArray(WORDS.map((_, i) => i))));
+    document.getElementById("practiceReviewBtn").addEventListener("click", () => {
+      const arr = WORDS.map((_, i) => i).filter(i => tags[i] === "needs_review");
+      startSession(arr);
+    });
+
+    let startX = 0, currentX = 0, dragging = false;
+    card.addEventListener("pointerdown", e => {
+      dragging = true;
+      startX = e.clientX;
+      card.setPointerCapture(e.pointerId);
+    });
+    card.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      currentX = e.clientX - startX;
+      card.style.transform = `translateX(${currentX}px) rotate(${currentX * 0.03}deg)`;
+      card.classList.toggle("swipe-right", currentX > 45);
+      card.classList.toggle("swipe-left", currentX < -45);
+    });
+    card.addEventListener("pointerup", () => {
+      if (!dragging) return;
+      dragging = false;
+      if (currentX > 85) {
+        markCurrent("mastered");
+      } else if (currentX < -85) {
+        markCurrent("needs_review");
+      } else {
+        card.style.transform = "";
+        card.classList.remove("swipe-left", "swipe-right");
+      }
+      currentX = 0;
+    });
+
+    updateStats();
+    showScreen("home");
+  </script>
+</body>
+</html>
